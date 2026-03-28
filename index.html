@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffd6e0, #ffeef5);
+  font-family: Arial;
+  text-align: center;
+}
+
+/* CENTER */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+/* BUTTON */
+button {
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #ff8fab;
+  color: white;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* BOX */
+#box {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 320px;
+  display: none;
+}
+
+#text {
+  color: #ff4d6d;
+  font-size: 16px;
+  min-height: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button id="startBtn" onclick="start()">click carefully 👀💗</button>
+
+<div id="box">
+  <p id="text"></p>
+  <button id="nextBtn" onclick="next()">Next 💗</button>
+</div>
+
+</div>
+
+<script>
+let messages = [
+"hey! 💌",
+"i really don't know how to say this...",
+"but after a lot of debate with myself...",
+"i'm finally going to tell you this...",
+"i'm falling for you yrr 💗",
+"i never thought that i could actually love someone...",
+"it's not attraction, no...",
+"i genuinely like you...",
+"i know it might sound cringe to you, but that's what it is...",
+"look, if you don't like me back, it's totally fine...",
+"but please don't end our friendship after my confession...",
+"i know it's not always possible that two people have feelings for each other...",
+"but if your answer is yes...",
+"then, mr. saksham tiwari...",
+"i want you to be my forever 💞"
+];
+
+let i = 0;
+
+function start(){
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("box").style.display = "block";
+  showMessage();
+}
+
+function showMessage(){
+  document.getElementById("text").innerText = messages[i];
+}
+
+function next(){
+  i++;
+  if(i < messages.length){
+    showMessage();
+  } else {
+    document.getElementById("text").innerText = "that's all... 💗";
+    document.getElementById("nextBtn").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
